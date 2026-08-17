@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
 const business = {
@@ -246,7 +249,41 @@ function Stars({
   );
 }
 
+function HamburgerIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    >
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
 function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const links = [
     { href: "#menu", label: "Menü" },
     { href: "#hikayemiz", label: "Hikayemiz" },
@@ -279,17 +316,53 @@ function Nav() {
             </a>
           ))}
         </nav>
-        <a
-          href={waLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#25D366]/20 transition-all hover:bg-[#1fb958]"
-        >
-          <WhatsAppIcon className="h-4 w-4" />
-          <span className="hidden sm:inline">Masa Ayırt</span>
-          <span className="sm:hidden">Ayırt</span>
-        </a>
+        <div className="flex items-center gap-2.5">
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#25D366]/20 transition-all duration-300 hover:scale-[1.02] hover:bg-[#1fb958]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            <span className="hidden sm:inline">Masa Ayırt</span>
+            <span className="sm:hidden">Ayırt</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-sand-50 transition-colors hover:text-coral-300 md:hidden"
+          >
+            {menuOpen ? <CloseIcon /> : <HamburgerIcon />}
+          </button>
+        </div>
       </div>
+      {menuOpen && (
+        <div className="border-t border-coral-500/25 bg-sea-900/95 px-6 pb-6 pt-4 backdrop-blur-md md:hidden">
+          <nav className="flex flex-col gap-1">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-3 text-sm font-semibold text-sea-100/85 transition-colors hover:bg-coral-500/10 hover:text-coral-300"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#25D366]/20 transition-all duration-300 hover:bg-[#1fb958]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            WhatsApp&apos;tan Masa Ayırt
+          </a>
+        </div>
+      )}
     </header>
   );
 }
@@ -343,14 +416,14 @@ function Hero() {
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2.5 rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#25D366]/25 transition-all hover:bg-[#1fb958]"
+              className="flex items-center gap-2.5 rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-bold text-white shadow-xl shadow-[#25D366]/25 transition-all duration-300 hover:scale-[1.02] hover:bg-[#1fb958]"
             >
               <WhatsAppIcon className="h-5 w-5" />
               WhatsApp&apos;tan Masa Ayırt
             </a>
             <a
               href="#menu"
-              className="rounded-full border border-coral-400/60 px-8 py-3.5 text-sm font-bold text-coral-300 transition-all hover:bg-coral-500/10 hover:border-coral-300"
+              className="rounded-full border border-coral-400/60 px-8 py-3.5 text-sm font-bold text-coral-300 transition-all duration-300 hover:scale-[1.02] hover:bg-coral-500/10 hover:border-coral-300"
             >
               Menüyü Gör
             </a>
@@ -366,7 +439,7 @@ function Hero() {
               width={1200}
               height={900}
               priority
-              className="h-full w-full object-cover"
+              className="hero-zoom h-full w-full object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-sea-950/70 via-transparent to-transparent" />
@@ -437,9 +510,9 @@ function MenuSection() {
   const categories = Array.from(new Set(menuItems.map((i) => i.category)));
 
   return (
-    <section id="menu" className="scroll-mt-16 bg-sand-100 py-24">
+    <section id="menu" className="scroll-mt-20 bg-sand-100 py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-10 text-center">
+        <div className="fade-in mb-10 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-coral-600">
             Menü
           </p>
@@ -477,8 +550,12 @@ function MenuSection() {
           </span>
         </div>
 
-        {categories.map((cat) => (
-          <div key={cat} className="mb-12 last:mb-0">
+        {categories.map((cat, catIndex) => (
+          <div
+            key={cat}
+            className="fade-in mb-12 last:mb-0"
+            style={{ animationDelay: `${0.1 + catIndex * 0.1}s` }}
+          >
             <div className="mb-6 flex items-center gap-4">
               <FishIcon className="h-5 w-5 text-coral-500" />
               <h3 className="font-serif text-2xl font-semibold text-sea-800">
@@ -489,20 +566,23 @@ function MenuSection() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {menuItems
                 .filter((i) => i.category === cat)
-                .map((item) => (
+                .map((item, i) => (
                   <div
                     key={item.name}
-                    className="relative rounded-2xl border border-sand-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                    className="fade-in h-full"
+                    style={{ animationDelay: `${(i % 3) * 0.1}s` }}
                   >
-                    <span className="absolute -top-3 right-5 rounded-full bg-coral-500 px-4 py-1.5 text-sm font-bold text-white shadow-md shadow-coral-500/30">
-                      ₺{item.price}
-                    </span>
-                    <h4 className="font-serif text-xl font-semibold text-sea-900">
-                      {item.name}
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-sea-800/70">
-                      {item.desc}
-                    </p>
+                    <div className="relative h-full rounded-2xl border border-sand-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                      <span className="absolute -top-3 right-5 rounded-full bg-coral-500 px-4 py-1.5 text-sm font-bold text-white shadow-md shadow-coral-500/30">
+                        ₺{item.price}
+                      </span>
+                      <h4 className="font-serif text-xl font-semibold text-sea-900">
+                        {item.name}
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-sea-800/70">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
                 ))}
             </div>
@@ -520,9 +600,9 @@ function MenuSection() {
 
 function Story() {
   return (
-    <section id="hikayemiz" className="scroll-mt-16 bg-white py-24">
+    <section id="hikayemiz" className="scroll-mt-20 bg-white py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2">
-        <div>
+        <div className="fade-in">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-coral-600">
             Hikayemiz
           </p>
@@ -558,7 +638,10 @@ function Story() {
           </p>
         </div>
 
-        <div className="relative">
+        <div
+          className="fade-in relative"
+          style={{ animationDelay: "0.15s" }}
+        >
           <div className="absolute -inset-3 rotate-2 rounded-3xl border-2 border-sea-200" />
           <div className="relative overflow-hidden rounded-3xl shadow-xl">
             <Image
@@ -585,9 +668,9 @@ function Reviews() {
   const ratingDisplay = business.rating.toFixed(1).replace(".", ",");
 
   return (
-    <section id="yorumlar" className="scroll-mt-16 bg-sand-100 py-24">
+    <section id="yorumlar" className="scroll-mt-20 bg-sand-100 py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-14 text-center">
+        <div className="fade-in mb-14 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-coral-600">
             Yorumlar
           </p>
@@ -596,7 +679,10 @@ function Reviews() {
           </h2>
         </div>
 
-        <div className="mx-auto mb-12 flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-sand-200 bg-white px-8 py-7 text-center shadow-sm">
+        <div
+          className="fade-in mx-auto mb-12 flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-sand-200 bg-white px-8 py-7 text-center shadow-sm"
+          style={{ animationDelay: "0.1s" }}
+        >
           <div className="flex items-center gap-3">
             <span className="font-serif text-5xl font-bold text-sea-900">
               {ratingDisplay}
@@ -621,10 +707,11 @@ function Reviews() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((r) => (
+          {reviews.map((r, i) => (
             <div
               key={r.author}
-              className="flex h-full flex-col rounded-2xl border border-sand-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md"
+              className="fade-in flex h-full flex-col rounded-2xl border border-sand-200 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-lg"
+              style={{ animationDelay: `${(i % 3) * 0.1}s` }}
             >
               <div className="flex items-center justify-between">
                 <Stars count={r.stars} />
@@ -649,9 +736,9 @@ function Reviews() {
 
 function Contact() {
   return (
-    <section id="iletisim" className="scroll-mt-16 bg-sea-900 py-24">
+    <section id="iletisim" className="scroll-mt-20 bg-sea-900 py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-14 text-center">
+        <div className="fade-in mb-14 text-center">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-coral-300">
             İletişim
           </p>
@@ -661,7 +748,10 @@ function Contact() {
         </div>
 
         <div className="grid gap-12 lg:grid-cols-2">
-          <div className="flex flex-col justify-center gap-8">
+          <div
+            className="fade-in flex flex-col justify-center gap-8"
+            style={{ animationDelay: "0.1s" }}
+          >
             <div className="flex items-start gap-5">
               <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-coral-500/15 text-coral-300">
                 <svg
@@ -742,7 +832,7 @@ function Contact() {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-sm font-bold text-white shadow-xl shadow-[#25D366]/20 transition-all hover:bg-[#1fb958]"
+                className="flex flex-1 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-sm font-bold text-white shadow-xl shadow-[#25D366]/20 transition-all duration-300 hover:scale-[1.02] hover:bg-[#1fb958]"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 WhatsApp&apos;tan Yazın
@@ -751,14 +841,17 @@ function Contact() {
                 href={mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-2.5 rounded-full border border-coral-400/60 px-8 py-4 text-sm font-bold text-coral-300 transition-all hover:bg-coral-500/10"
+                className="flex flex-1 items-center justify-center gap-2.5 rounded-full border border-coral-400/60 px-8 py-4 text-sm font-bold text-coral-300 transition-all duration-300 hover:scale-[1.02] hover:bg-coral-500/10"
               >
                 Yol Tarifi Al
               </a>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-sea-600/60 shadow-2xl">
+          <div
+            className="fade-in overflow-hidden rounded-2xl border border-sea-600/60 shadow-2xl"
+            style={{ animationDelay: "0.2s" }}
+          >
             <iframe
               title="Sapanca Balıkçı Hüseyin Konum"
               src={mapsEmbed}

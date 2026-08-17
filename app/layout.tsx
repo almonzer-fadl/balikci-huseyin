@@ -13,6 +13,7 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://balikcihuseyin.vercel.app"),
   title: "Sapanca Balıkçı Hüseyin | Et & Balık Restoranı",
   description:
     "Sapanca Kırkpınar'da günlük taze balık ve et restoranı. Izgara levrek, çipura, kalamar, hamsi tava ve kabak tatlısı. Masa ayırtmak için hemen WhatsApp'tan yazın.",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=1200&h=630&fit=crop&q=80",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "Sapanca Balıkçı Hüseyin",

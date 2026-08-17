@@ -66,3 +66,21 @@ body {
 .animate-fade-up {
   animation: fade-up 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
+
+.fade-in {
+  opacity: 0;
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.hero-zoom {
+  animation: hero-zoom 18s ease-out forwards;
+}
